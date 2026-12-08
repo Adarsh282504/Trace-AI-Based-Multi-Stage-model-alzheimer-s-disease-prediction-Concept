@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "_macros.html" import band_text %}
+{% block title %}{{ stage.short }} result{% endblock %}
+{% block content %}
+<div class="crumb"><a href="{{ url_for('patients.detail', pid=p.patient_id) }}">{{ p.full_name }}</a> ({{ p.patient_id }}) / {{ stage.short }}</div>
+<div class="verdict">
+  <h1>{{ band_text(a.band) }}</h1>
+  <p class="muted">{{ stage.name }}, {{ a.created_at|when }}. A research score, not a diagnosis.</p>
+</div>
+
+<div class="ruler" data-score="{{ a.score }}" data-thr="{{ threshold }}" data-half="{{ half }}" role="img"
+     aria-label="Score {{ '%.2f'|format(a.score) }} on a scale from 0 to 1. Screening line at {{ '%.2f'|format(threshold) }}.">
+  <div class="ruler-track">
+    <span class="ruler-zone"></span>
+    <span class="ruler-line"><span>screening line {{ '%.2f'|format(threshold) }}</span></span>
+    <span class="ruler-mark" data-label="{{ '%.2f'|format(a.score) }}"></span>
+  </div>
+  <div class="ruler-scale"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></div>
+</div>
+
+<dl class="facts">
+  <dt>Model score</dt><dd>{{ '%.2f'|format(a.score) }}</dd>
+  <dt>Fields filled</dt><dd>{{ a.n_filled }} of {{ a.n_total }}</dd>
+  {% if auc_here is not none %}<dt>Model accuracy at this completeness (AUC)</dt><dd>{{ auc_here }} on held-out data</dd>{% endif %}
+</dl>
+
+<div class="cols">
+  <section class="panel">
+    <h2>What moved this score</h2>
+    <p class="small muted">Each bar shows how much the score changes if that one answer is swapped for the typical value from the training data. Right means the answer pushes the score up.</p>
+    <div class="axis"><span>lowers</span><span>raises</span></div>
+    {% for f in a.factors[:10] %}
+    <div class="factor">
+      <div><div class="name">{{ f.label }}</div><div class="vals">{{ f.value_text }}{% if f.typical_text %}, typical {{ f.typical_text }}{% endif %}</div></div>
+      <div class="diverge" data-delta="{{ f.delta }}" data-max="{{ max_delta }}" title="{{ '%+.3f'|format(f.delta) }}"><i class="{{ 'up' if f.delta >= 0 else 'down' }}"></i></div>
+    </div>
+    {% endfor %}
+    {% if a.factors|length > 10 %}<p class="small muted mt-s">{{ a.factors|length - 10 }} smaller contributions are not shown.</p>{% endif %}
+  </section>
+
+  <div>
+    <section class="panel">
+      <h2>Fields left blank</h2>
+      {% if a.blank_labels %}
+        <p class="small">The model filled these with the typical training value, so they did not push the score either way:</p>
+        <p class="small">{{ a.blank_labels|join(', ') }}</p>
+      {% else %}<p class="small">None. Every field was filled.</p>{% endif %}
+    </section>
+    {% if a.warnings %}
+    <section class="panel"><h2>Check these values</h2>
+      <ul class="small">{% for w in a.warnings %}<li>{{ w }}</li>{% endfor %}</ul></section>
+    {% endif %}
+    <section class="panel">
+      <h2>How far to trust it</h2>
+      <p class="small">At the screening line, this model found {{ (model.test_metrics.sensitivity * 100)|round|int }}% of cases and {{ (model.test_metrics.specificity * 100)|round|int }}% of controls in its {{ 'external test cohort' if model.extra.get('synthetic') else 'held-out test set' }} ({{ model.test_metrics.n }} samples).</p>
+      <p class="small">The screening line is where the model best separated cases from controls while it was being trained. A score near it is close to a coin flip.</p>
+      {% if stale %}<p class="small">This model was retrained after this result was saved, so the accuracy figures above describe the newer model.</p>{% endif %}
+    </section>
+  </div>
+</div>
+
+<div class="limits">
+  <strong>Read this first.</strong>
+  <ul>
+    <li>This model was trained on simulated data supplied for a college project. It has never been tested on real patients.</li>
+    <li>It does not diagnose Alzheimer's disease and gives no advice about treatment. Only a clinician can do that.</li>
+    <li>Results from different stages are kept separate. Do not average them or read them as one overall risk.</li>
+  </ul>
+</div>
+
+<p class="mt-m"><a class="btn" href="{{ url_for('assess.stage_form', pid=p.patient_id, n=a.stage) }}">Run this stage again</a>
+  <a class="btn ghost" href="{{ url_for('patients.detail', pid=p.patient_id) }}">Back to the record</a>
+  <a class="btn ghost" href="{{ url_for('dashboard.models') }}">How this model was built</a></p>
+{% endblock %}

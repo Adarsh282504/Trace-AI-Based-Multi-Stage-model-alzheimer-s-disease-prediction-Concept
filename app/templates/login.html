@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in - Trace</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/trace.css') }}">
+</head>
+<body>
+<div class="login-wrap">
+  <form class="login" method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <a class="wordmark" href="#">Trace</a>
+    <p class="muted small">Staged Alzheimer's research screening. A student prototype built on simulated data.</p>
+    {% if cfg_missing %}<div class="note warn">No passwords are configured yet. Run <b>setup_windows.bat</b> to create the <b>.env</b> file, then restart.</div>{% endif %}
+    {% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+    <label for="username">Account</label>
+    <select id="username" name="username"><option value="staff">Staff</option><option value="admin">Admin</option></select>
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" autocomplete="current-password" required>
+    <p class="mt-form"><button class="btn" type="submit">Sign in</button></p>
+  </form>
+</div>
+</body>
+</html>

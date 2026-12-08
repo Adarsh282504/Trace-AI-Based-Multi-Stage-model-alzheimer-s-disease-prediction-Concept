@@ -1,0 +1,402 @@
+{
+ "IL1B": {
+  "full_name": "Interleukin 1 beta",
+  "description": "Pro-inflammatory cytokine (immune signalling protein)"
+ },
+ "IL6": {
+  "full_name": "Interleukin 6",
+  "description": "Inflammatory cytokine; drives the acute-phase response"
+ },
+ "CXCL8": {
+  "full_name": "C-X-C motif chemokine ligand 8 (interleukin 8)",
+  "description": "Chemokine that attracts neutrophils to sites of inflammation"
+ },
+ "TNF": {
+  "full_name": "Tumor necrosis factor",
+  "description": "Major pro-inflammatory cytokine"
+ },
+ "IFNG": {
+  "full_name": "Interferon gamma",
+  "description": "Cytokine that activates macrophages and antiviral defence"
+ },
+ "IL10": {
+  "full_name": "Interleukin 10",
+  "description": "Anti-inflammatory cytokine"
+ },
+ "IL2": {
+  "full_name": "Interleukin 2",
+  "description": "T-cell growth factor"
+ },
+ "IL4": {
+  "full_name": "Interleukin 4",
+  "description": "Cytokine driving Th2 and B-cell responses"
+ },
+ "IL17A": {
+  "full_name": "Interleukin 17A",
+  "description": "Pro-inflammatory cytokine made by Th17 cells"
+ },
+ "TGFB1": {
+  "full_name": "Transforming growth factor beta 1",
+  "description": "Regulates cell growth and immune responses"
+ },
+ "CXCL10": {
+  "full_name": "C-X-C motif chemokine ligand 10",
+  "description": "Interferon-induced chemokine that recruits T cells"
+ },
+ "CCL2": {
+  "full_name": "C-C motif chemokine ligand 2",
+  "description": "Chemokine that recruits monocytes"
+ },
+ "CCL5": {
+  "full_name": "C-C motif chemokine ligand 5",
+  "description": "Chemokine that recruits T cells and other white blood cells"
+ },
+ "CD4": {
+  "full_name": "CD4 molecule",
+  "description": "Co-receptor on helper T cells"
+ },
+ "CD8A": {
+  "full_name": "CD8 subunit alpha",
+  "description": "Marker of cytotoxic (killer) T cells"
+ },
+ "CD19": {
+  "full_name": "CD19 molecule",
+  "description": "B-cell marker"
+ },
+ "CD14": {
+  "full_name": "CD14 molecule",
+  "description": "Monocyte marker; helps detect bacterial lipopolysaccharide"
+ },
+ "CD68": {
+  "full_name": "CD68 molecule",
+  "description": "Monocyte / macrophage marker"
+ },
+ "CD3E": {
+  "full_name": "CD3 epsilon subunit of T-cell receptor complex",
+  "description": "T-cell marker and signalling component"
+ },
+ "CD247": {
+  "full_name": "CD247 molecule (CD3 zeta chain)",
+  "description": "T-cell receptor signalling component"
+ },
+ "FOXP3": {
+  "full_name": "Forkhead box P3",
+  "description": "Master regulator of regulatory T cells"
+ },
+ "TBX21": {
+  "full_name": "T-box transcription factor 21 (T-bet)",
+  "description": "Drives Th1 cell identity"
+ },
+ "GATA3": {
+  "full_name": "GATA binding protein 3",
+  "description": "Drives Th2 cell identity"
+ },
+ "STAT1": {
+  "full_name": "Signal transducer and activator of transcription 1",
+  "description": "Transcription factor in interferon signalling"
+ },
+ "STAT3": {
+  "full_name": "Signal transducer and activator of transcription 3",
+  "description": "Transcription factor in cytokine (e.g. IL-6) signalling"
+ },
+ "NFKB1": {
+  "full_name": "Nuclear factor kappa B subunit 1",
+  "description": "Inflammation-related transcription factor subunit"
+ },
+ "RELA": {
+  "full_name": "RELA proto-oncogene, NF-kappa-B subunit",
+  "description": "NF-kB p65 subunit; inflammation transcription factor"
+ },
+ "JUN": {
+  "full_name": "Jun proto-oncogene, AP-1 transcription factor subunit",
+  "description": "Stress and growth response transcription factor"
+ },
+ "FOS": {
+  "full_name": "Fos proto-oncogene, AP-1 transcription factor subunit",
+  "description": "Stress and growth response transcription factor"
+ },
+ "MYC": {
+  "full_name": "MYC proto-oncogene, bHLH transcription factor",
+  "description": "Regulates cell growth and proliferation"
+ },
+ "TP53": {
+  "full_name": "Tumor protein p53",
+  "description": "Tumor suppressor; DNA-damage response"
+ },
+ "BCL2": {
+  "full_name": "BCL2 apoptosis regulator",
+  "description": "Blocks programmed cell death"
+ },
+ "BAX": {
+  "full_name": "BCL2 associated X, apoptosis regulator",
+  "description": "Promotes programmed cell death"
+ },
+ "CASP3": {
+  "full_name": "Caspase 3",
+  "description": "Executes programmed cell death"
+ },
+ "MAPK1": {
+  "full_name": "Mitogen-activated protein kinase 1 (ERK2)",
+  "description": "Cell-signalling kinase"
+ },
+ "MAPK14": {
+  "full_name": "Mitogen-activated protein kinase 14 (p38 alpha)",
+  "description": "Stress and inflammation signalling kinase"
+ },
+ "AKT1": {
+  "full_name": "AKT serine/threonine kinase 1",
+  "description": "Cell survival and growth signalling"
+ },
+ "MTOR": {
+  "full_name": "Mechanistic target of rapamycin kinase",
+  "description": "Regulates cell growth and metabolism"
+ },
+ "PTEN": {
+  "full_name": "Phosphatase and tensin homolog",
+  "description": "Tumor suppressor; brakes AKT signalling"
+ },
+ "EGFR": {
+  "full_name": "Epidermal growth factor receptor",
+  "description": "Growth-factor receptor"
+ },
+ "VEGFA": {
+  "full_name": "Vascular endothelial growth factor A",
+  "description": "Promotes blood-vessel growth"
+ },
+ "HIF1A": {
+  "full_name": "Hypoxia inducible factor 1 subunit alpha",
+  "description": "Cell response to low oxygen"
+ },
+ "SOD1": {
+  "full_name": "Superoxide dismutase 1",
+  "description": "Antioxidant enzyme (cytoplasm)"
+ },
+ "SOD2": {
+  "full_name": "Superoxide dismutase 2 (mitochondrial)",
+  "description": "Antioxidant enzyme (mitochondria)"
+ },
+ "CAT": {
+  "full_name": "Catalase",
+  "description": "Breaks down hydrogen peroxide"
+ },
+ "GPX1": {
+  "full_name": "Glutathione peroxidase 1",
+  "description": "Antioxidant enzyme"
+ },
+ "NQO1": {
+  "full_name": "NAD(P)H quinone dehydrogenase 1",
+  "description": "Detoxifying / antioxidant enzyme"
+ },
+ "HMOX1": {
+  "full_name": "Heme oxygenase 1",
+  "description": "Breaks down heme; stress response"
+ },
+ "NFE2L2": {
+  "full_name": "NFE2 like bZIP transcription factor 2 (NRF2)",
+  "description": "Master regulator of the antioxidant response"
+ },
+ "PPARG": {
+  "full_name": "Peroxisome proliferator activated receptor gamma",
+  "description": "Regulates fat and glucose metabolism"
+ },
+ "PPARA": {
+  "full_name": "Peroxisome proliferator activated receptor alpha",
+  "description": "Regulates fatty-acid metabolism"
+ },
+ "SIRT1": {
+  "full_name": "Sirtuin 1",
+  "description": "NAD-dependent enzyme linked to metabolism and ageing pathways"
+ },
+ "FOXO3": {
+  "full_name": "Forkhead box O3",
+  "description": "Stress-resistance and cell-survival transcription factor"
+ },
+ "TERT": {
+  "full_name": "Telomerase reverse transcriptase",
+  "description": "Maintains chromosome ends (telomeres)"
+ },
+ "IGF1": {
+  "full_name": "Insulin like growth factor 1",
+  "description": "Growth factor related to growth hormone"
+ },
+ "LEPR": {
+  "full_name": "Leptin receptor",
+  "description": "Receptor for leptin, an appetite / energy hormone"
+ },
+ "ADIPOQ": {
+  "full_name": "Adiponectin, C1Q and collagen domain containing",
+  "description": "Hormone produced by fat cells"
+ },
+ "LDLR": {
+  "full_name": "Low density lipoprotein receptor",
+  "description": "Clears LDL (\"bad\") cholesterol from blood"
+ },
+ "LPL": {
+  "full_name": "Lipoprotein lipase",
+  "description": "Breaks down fats in blood lipoproteins"
+ },
+ "ABCA1": {
+  "full_name": "ATP binding cassette subfamily A member 1",
+  "description": "Moves cholesterol out of cells"
+ },
+ "CETP": {
+  "full_name": "Cholesteryl ester transfer protein",
+  "description": "Transfers cholesterol between lipoproteins"
+ },
+ "PCSK9": {
+  "full_name": "Proprotein convertase subtilisin/kexin type 9",
+  "description": "Regulates LDL receptor levels"
+ },
+ "HMGCR": {
+  "full_name": "3-hydroxy-3-methylglutaryl-CoA reductase",
+  "description": "Key enzyme of cholesterol synthesis"
+ },
+ "APOA1": {
+  "full_name": "Apolipoprotein A1",
+  "description": "Main protein of HDL (\"good\") cholesterol"
+ },
+ "APOB": {
+  "full_name": "Apolipoprotein B",
+  "description": "Main protein of LDL particles"
+ },
+ "ALB": {
+  "full_name": "Albumin",
+  "description": "Most abundant protein in blood plasma"
+ },
+ "TTR": {
+  "full_name": "Transthyretin",
+  "description": "Carries thyroid hormone and vitamin A"
+ },
+ "SERPINA1": {
+  "full_name": "Serpin family A member 1 (alpha-1 antitrypsin)",
+  "description": "Protects tissues from enzyme damage"
+ },
+ "HP": {
+  "full_name": "Haptoglobin",
+  "description": "Binds free hemoglobin"
+ },
+ "CRP": {
+  "full_name": "C-reactive protein",
+  "description": "Blood marker of inflammation"
+ },
+ "FGA": {
+  "full_name": "Fibrinogen alpha chain",
+  "description": "Blood-clotting protein"
+ },
+ "FGB": {
+  "full_name": "Fibrinogen beta chain",
+  "description": "Blood-clotting protein"
+ },
+ "TF": {
+  "full_name": "Transferrin",
+  "description": "Carries iron in the blood"
+ },
+ "HBB": {
+  "full_name": "Hemoglobin subunit beta",
+  "description": "Oxygen-carrying protein"
+ },
+ "HBA1": {
+  "full_name": "Hemoglobin subunit alpha 1",
+  "description": "Oxygen-carrying protein"
+ },
+ "GYPA": {
+  "full_name": "Glycophorin A",
+  "description": "Red-blood-cell surface protein"
+ },
+ "ITGA2B": {
+  "full_name": "Integrin subunit alpha 2b",
+  "description": "Platelet surface receptor involved in clotting"
+ },
+ "PF4": {
+  "full_name": "Platelet factor 4",
+  "description": "Released by platelets; role in clotting"
+ },
+ "PPBP": {
+  "full_name": "Pro-platelet basic protein (CXCL7)",
+  "description": "Platelet-derived chemokine"
+ },
+ "SELL": {
+  "full_name": "Selectin L (L-selectin)",
+  "description": "White-cell adhesion and homing molecule"
+ },
+ "SELP": {
+  "full_name": "Selectin P (P-selectin)",
+  "description": "Adhesion molecule on platelets and vessel lining"
+ },
+ "ICAM1": {
+  "full_name": "Intercellular adhesion molecule 1",
+  "description": "Helps immune cells stick to other cells"
+ },
+ "VCAM1": {
+  "full_name": "Vascular cell adhesion molecule 1",
+  "description": "Helps immune cells stick to blood-vessel walls"
+ },
+ "CD44": {
+  "full_name": "CD44 molecule",
+  "description": "Cell adhesion receptor"
+ },
+ "PTPRC": {
+  "full_name": "Protein tyrosine phosphatase receptor type C (CD45)",
+  "description": "Marker present on all white blood cells"
+ },
+ "LCK": {
+  "full_name": "LCK proto-oncogene, Src family tyrosine kinase",
+  "description": "T-cell receptor signalling kinase"
+ },
+ "ZAP70": {
+  "full_name": "Zeta chain of T cell receptor associated protein kinase 70",
+  "description": "T-cell activation kinase"
+ },
+ "HLA-DRA": {
+  "full_name": "Major histocompatibility complex, class II, DR alpha",
+  "description": "Presents antigens to helper T cells"
+ },
+ "B2M": {
+  "full_name": "Beta-2-microglobulin",
+  "description": "Part of MHC class I molecules"
+ },
+ "ACTB": {
+  "full_name": "Actin beta",
+  "description": "Structural protein (housekeeping gene)"
+ },
+ "GAPDH": {
+  "full_name": "Glyceraldehyde-3-phosphate dehydrogenase",
+  "description": "Sugar-breakdown enzyme (housekeeping gene)"
+ },
+ "RPL13A": {
+  "full_name": "Ribosomal protein L13a",
+  "description": "Ribosome component (housekeeping gene)"
+ },
+ "TUBB": {
+  "full_name": "Tubulin beta class I",
+  "description": "Structural protein of microtubules"
+ },
+ "YWHAZ": {
+  "full_name": "Tyrosine 3-monooxygenase/tryptophan 5-monooxygenase activation protein zeta",
+  "description": "14-3-3 signalling protein (housekeeping gene)"
+ },
+ "PPIA": {
+  "full_name": "Peptidylprolyl isomerase A (cyclophilin A)",
+  "description": "Protein-folding enzyme (housekeeping gene)"
+ },
+ "UBC": {
+  "full_name": "Ubiquitin C",
+  "description": "Ubiquitin precursor; tags proteins for breakdown (housekeeping gene)"
+ },
+ "HPRT1": {
+  "full_name": "Hypoxanthine phosphoribosyltransferase 1",
+  "description": "Recycles purines (housekeeping gene)"
+ },
+ "IL1RN": {
+  "full_name": "Interleukin 1 receptor antagonist",
+  "description": "Blocks interleukin-1 signalling"
+ },
+ "CXCR4": {
+  "full_name": "C-X-C motif chemokine receptor 4",
+  "description": "Chemokine receptor on white blood cells"
+ },
+ "TLR4": {
+  "full_name": "Toll like receptor 4",
+  "description": "Detects bacterial lipopolysaccharide (LPS)"
+ }
+}

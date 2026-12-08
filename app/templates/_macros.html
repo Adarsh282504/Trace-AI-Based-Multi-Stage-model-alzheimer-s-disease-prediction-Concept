@@ -1,0 +1,50 @@
+{% macro slide(status, band=None, large=False) -%}
+<span class="slide slide--{{ band if status == 'completed' and band else status }}{{ ' slide--lg' if large }}" aria-hidden="true"></span>
+{%- endmacro %}
+
+{% macro band_text(band) -%}
+{{ {'below': 'Below the screening line', 'borderline': 'Close to the screening line', 'above': 'Above the screening line'}[band] }}
+{%- endmacro %}
+
+{% macro legend() -%}
+<div class="legend" aria-label="Slide key">
+  <span><i class="slide slide--below"></i> Below the screening line</span>
+  <span><i class="slide slide--borderline"></i> Close to it</span>
+  <span><i class="slide slide--above"></i> Above it</span>
+  <span><i class="slide slide--pending"></i> Not done yet</span>
+  <span><i class="slide slide--unavailable"></i> No model for this stage</span>
+</div>
+{%- endmacro %}
+
+{% macro field(f, raw, errors) -%}
+{% set v = raw.get(f.name, '') %}
+<div class="frow{{ ' has-error' if errors.get(f.name) }}">
+  <div>
+    {% if f.kind == 'yesno' %}<span class="lab" id="lab-{{ f.name }}">{{ f.label }}</span>
+    {% else %}<label for="f-{{ f.name }}">{{ f.label }}</label>{% endif %}
+    {% if f.full_name and f.full_name != f.label %}<span class="hint">{{ f.full_name }}</span>{% endif %}
+    {% if f.hint %}<span class="hint">{{ f.hint }}</span>{% endif %}
+  </div>
+  <div class="ctl">
+    {% if f.kind == 'yesno' %}
+      <div class="tri" role="radiogroup" aria-labelledby="lab-{{ f.name }}">
+        <input type="radio" name="{{ f.name }}" id="f-{{ f.name }}-1" value="1" {{ 'checked' if v|string == '1' }}><label for="f-{{ f.name }}-1">Yes</label>
+        <input type="radio" name="{{ f.name }}" id="f-{{ f.name }}-0" value="0" {{ 'checked' if v|string == '0' }}><label for="f-{{ f.name }}-0">No</label>
+        <input type="radio" name="{{ f.name }}" id="f-{{ f.name }}-u" value="" {{ 'checked' if v|string not in ('0', '1') }}><label for="f-{{ f.name }}-u">Not known</label>
+      </div>
+    {% elif f.kind == 'select' %}
+      <select name="{{ f.name }}" id="f-{{ f.name }}">
+        <option value="" {{ 'selected' if v|string == '' }}>Not known</option>
+        {% for val, text in f.options %}<option value="{{ val }}" {{ 'selected' if v|string == val|string }}>{{ text }}</option>{% endfor %}
+      </select>
+    {% else %}
+      <input type="number" step="any" inputmode="decimal" name="{{ f.name }}" id="f-{{ f.name }}" value="{{ v }}"
+             placeholder="not measured" data-min="{{ f.train_min }}" data-max="{{ f.train_max }}" data-label="{{ f.label }}"
+            >
+      {% if f.unit %}<span class="unit">{{ f.unit }}</span>{% endif %}
+      <span class="soft" data-soft-for="{{ f.name }}" hidden></span>
+    {% endif %}
+    {% if errors.get(f.name) %}<div class="err err-wide">{{ errors.get(f.name) }}</div>{% endif %}
+  </div>
+</div>
+{%- endmacro %}

@@ -1,0 +1,437 @@
+{
+  "stage": "stage1",
+  "title": "Cognitive and clinical screening",
+  "model_family": "random_forest",
+  "best_params": {
+    "clf__max_depth": 6,
+    "clf__min_samples_leaf": 3,
+    "sel__k": 15
+  },
+  "n_features": 15,
+  "features": [
+    {
+      "name": "EducationLevel",
+      "corr_with_label": -0.038,
+      "train_median": 1.0,
+      "train_min": 0.0,
+      "train_max": 3.0,
+      "train_q05": 0.0,
+      "train_q95": 3.0,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Education",
+      "kind": "select",
+      "options": [
+        [
+          0,
+          "None"
+        ],
+        [
+          1,
+          "High school"
+        ],
+        [
+          2,
+          "Bachelor's"
+        ],
+        [
+          3,
+          "Higher degree"
+        ]
+      ]
+    },
+    {
+      "name": "BMI",
+      "corr_with_label": 0.031,
+      "train_median": 27.9121,
+      "train_min": 15.0089,
+      "train_max": 39.9885,
+      "train_q05": 16.3162,
+      "train_q95": 38.8685,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Body mass index",
+      "unit": "kg/m\u00b2",
+      "kind": "number",
+      "step": 0.1
+    },
+    {
+      "name": "SleepQuality",
+      "corr_with_label": -0.055,
+      "train_median": 7.117,
+      "train_min": 4.0026,
+      "train_max": 9.9998,
+      "train_q05": 4.2612,
+      "train_q95": 9.725,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Sleep quality",
+      "unit": "4 to 10",
+      "kind": "number",
+      "step": 0.5,
+      "hint": "Self-rated, 10 is best."
+    },
+    {
+      "name": "FamilyHistoryAlzheimers",
+      "corr_with_label": -0.033,
+      "train_median": 0.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_q05": 0.0,
+      "train_q95": 1.0,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Parent or sibling with Alzheimer's",
+      "kind": "yesno",
+      "options": [
+        [
+          0,
+          "No"
+        ],
+        [
+          1,
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "name": "CardiovascularDisease",
+      "corr_with_label": 0.044,
+      "train_median": 0.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_q05": 0.0,
+      "train_q95": 1.0,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Cardiovascular disease",
+      "kind": "yesno",
+      "options": [
+        [
+          0,
+          "No"
+        ],
+        [
+          1,
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "name": "Diabetes",
+      "corr_with_label": -0.034,
+      "train_median": 0.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_q05": 0.0,
+      "train_q95": 1.0,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Diabetes",
+      "kind": "yesno",
+      "options": [
+        [
+          0,
+          "No"
+        ],
+        [
+          1,
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "name": "SystolicBP",
+      "corr_with_label": -0.043,
+      "train_median": 133.0,
+      "train_min": 90.0,
+      "train_max": 179.0,
+      "train_q05": 94.0,
+      "train_q95": 175.0,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Systolic blood pressure",
+      "unit": "mmHg",
+      "kind": "number",
+      "step": 1
+    },
+    {
+      "name": "CholesterolHDL",
+      "corr_with_label": 0.052,
+      "train_median": 58.9073,
+      "train_min": 20.0034,
+      "train_max": 99.9803,
+      "train_q05": 24.2664,
+      "train_q95": 96.2092,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "HDL cholesterol",
+      "unit": "mg/dL",
+      "kind": "number",
+      "step": 1
+    },
+    {
+      "name": "CholesterolTriglycerides",
+      "corr_with_label": 0.041,
+      "train_median": 231.3948,
+      "train_min": 50.4072,
+      "train_max": 399.8543,
+      "train_q05": 67.5614,
+      "train_q95": 382.7195,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Triglycerides",
+      "unit": "mg/dL",
+      "kind": "number",
+      "step": 1
+    },
+    {
+      "name": "MMSE",
+      "corr_with_label": -0.236,
+      "train_median": 14.4314,
+      "train_min": 0.0053,
+      "train_max": 29.9914,
+      "train_q05": 1.5731,
+      "train_q95": 28.206,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Mini-Mental State Exam score",
+      "unit": "0 to 30",
+      "kind": "number",
+      "step": 0.5,
+      "hint": "Lower scores mean more impairment."
+    },
+    {
+      "name": "FunctionalAssessment",
+      "corr_with_label": -0.361,
+      "train_median": 5.1739,
+      "train_min": 0.0005,
+      "train_max": 9.9926,
+      "train_q05": 0.4559,
+      "train_q95": 9.5562,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Functional assessment score",
+      "unit": "0 to 10",
+      "kind": "number",
+      "step": 0.1,
+      "hint": "Lower scores mean more difficulty with daily function."
+    },
+    {
+      "name": "MemoryComplaints",
+      "corr_with_label": 0.323,
+      "train_median": 0.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_q05": 0.0,
+      "train_q95": 1.0,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Memory complaints",
+      "kind": "yesno",
+      "options": [
+        [
+          0,
+          "No"
+        ],
+        [
+          1,
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "name": "BehavioralProblems",
+      "corr_with_label": 0.211,
+      "train_median": 0.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_q05": 0.0,
+      "train_q95": 1.0,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Behavioural problems",
+      "kind": "yesno",
+      "options": [
+        [
+          0,
+          "No"
+        ],
+        [
+          1,
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "name": "ADL",
+      "corr_with_label": -0.337,
+      "train_median": 5.0263,
+      "train_min": 0.0013,
+      "train_max": 9.9997,
+      "train_q05": 0.374,
+      "train_q95": 9.4766,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Activities of daily living score",
+      "unit": "0 to 10",
+      "kind": "number",
+      "step": 0.1,
+      "hint": "Lower scores mean less independence."
+    },
+    {
+      "name": "PersonalityChanges",
+      "corr_with_label": -0.039,
+      "train_median": 0.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_q05": 0.0,
+      "train_q95": 1.0,
+      "forced_covariate": false,
+      "group": "Stage 1",
+      "label": "Personality changes",
+      "kind": "yesno",
+      "options": [
+        [
+          0,
+          "No"
+        ],
+        [
+          1,
+          "Yes"
+        ]
+      ]
+    }
+  ],
+  "min_completeness": 0.7,
+  "threshold": 0.471,
+  "borderline_halfwidth": 0.08,
+  "label_meaning": {
+    "0": "control",
+    "1": "Alzheimer's disease label in the source data"
+  },
+  "data_note": "dataset1.csv: 2,149 patients, 32 usable clinical, lifestyle and cognitive columns, no missing values, one row per unique PatientID. The columns look simulated (several are uniformly distributed), so treat results as a software demonstration.",
+  "split_note": "80/20 stratified hold-out split (each patient appears once, so the split is patient-level). All tuning and feature selection used the 80% training part only.",
+  "candidates_considered": 31,
+  "model_comparison": {
+    "logreg": {
+      "cv_auc": 0.907,
+      "best_params": {
+        "clf__C": 1.0,
+        "sel__k": 10
+      }
+    },
+    "random_forest": {
+      "cv_auc": 0.956,
+      "best_params": {
+        "clf__max_depth": 6,
+        "clf__min_samples_leaf": 3,
+        "sel__k": 15
+      }
+    },
+    "hist_gradient_boosting": {
+      "cv_auc": 0.956,
+      "best_params": {
+        "clf__min_samples_leaf": 25,
+        "sel__k": 18
+      }
+    }
+  },
+  "cv_metrics": {
+    "n": 1719,
+    "prevalence": 0.354,
+    "auc": 0.955,
+    "auc_ci95": [
+      0.942,
+      0.968
+    ],
+    "pr_auc": 0.937,
+    "accuracy": 0.951,
+    "balanced_accuracy": 0.944,
+    "sensitivity": 0.919,
+    "specificity": 0.968,
+    "precision": 0.941,
+    "f1": 0.93,
+    "brier": 0.093,
+    "threshold": 0.471,
+    "confusion": {
+      "tn": 1076,
+      "fp": 35,
+      "fn": 49,
+      "tp": 559
+    }
+  },
+  "test_metrics": {
+    "n": 430,
+    "prevalence": 0.353,
+    "auc": 0.941,
+    "auc_ci95": [
+      0.909,
+      0.969
+    ],
+    "pr_auc": 0.924,
+    "accuracy": 0.956,
+    "balanced_accuracy": 0.949,
+    "sensitivity": 0.928,
+    "specificity": 0.971,
+    "precision": 0.946,
+    "f1": 0.937,
+    "brier": 0.094,
+    "threshold": 0.471,
+    "confusion": {
+      "tn": 270,
+      "fp": 8,
+      "fn": 11,
+      "tp": 141
+    }
+  },
+  "redundancy_check": {
+    "max_abs_pairwise_r": 0.08,
+    "pairs_above_0.85": 0,
+    "pairs_above_0.60": 0,
+    "pairs_total": 465
+  },
+  "baseline": null,
+  "label_shuffle_check": {
+    "mean_auc": 0.509,
+    "max_auc": 0.53,
+    "n_shuffles": 15
+  },
+  "missing_fields_curve": [
+    {
+      "blank_fraction": 0,
+      "auc": 0.941,
+      "auc_sd": 0.0
+    },
+    {
+      "blank_fraction": 0.1,
+      "auc": 0.912,
+      "auc_sd": 0.008
+    },
+    {
+      "blank_fraction": 0.2,
+      "auc": 0.884,
+      "auc_sd": 0.012
+    },
+    {
+      "blank_fraction": 0.3,
+      "auc": 0.847,
+      "auc_sd": 0.012
+    },
+    {
+      "blank_fraction": 0.4,
+      "auc": 0.815,
+      "auc_sd": 0.018
+    },
+    {
+      "blank_fraction": 0.5,
+      "auc": 0.783,
+      "auc_sd": 0.017
+    }
+  ],
+  "reverse_cohort_check": null,
+  "sklearn_version": "1.9.1",
+  "trained_at": "2026-11-22 04:56:03",
+  "train_seconds": 100.6,
+  "extra": {}
+}

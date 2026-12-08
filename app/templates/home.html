@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "_macros.html" import slide, legend %}
+{% block title %}Worklist{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Worklist</h1>
+  <p>Every registered patient and where each stage stands. Open a patient to start or repeat a stage.</p>
+</div>
+
+<p class="sentence">
+  {% if summary.patients == 0 %}No patients are registered yet.{% else %}
+  {{ summary.patients }} {{ 'patient' if summary.patients == 1 else 'patients' }} registered.
+  {{ summary.all_done }} {{ 'has' if summary.all_done == 1 else 'have' }} finished every stage that has a model.
+  Waiting on cognitive: {{ summary.waiting.get(1, 0) }}, blood: {{ summary.waiting.get(2, 0) }}, methylation: {{ summary.waiting.get(3, 0) }}.{% endif %}
+</p>
+
+<div class="toolbar">
+  <form method="get" role="search">
+    <input type="text" name="q" value="{{ q }}" placeholder="Name or patient ID" aria-label="Search patients" maxlength="60" class="w-search">
+    {% if pending %}<input type="hidden" name="pending" value="{{ pending }}">{% endif %}
+    <button class="btn ghost" type="submit">Search</button>
+  </form>
+  <nav class="filters" aria-label="Filter by what is waiting">
+    <a href="{{ url_for('dashboard.home', q=q or None) }}" aria-current="{{ 'true' if not pending else 'false' }}">Everyone</a>
+    <a href="{{ url_for('dashboard.home', q=q or None, pending=1) }}" aria-current="{{ 'true' if pending == 1 else 'false' }}">Needs cognitive</a>
+    <a href="{{ url_for('dashboard.home', q=q or None, pending=2) }}" aria-current="{{ 'true' if pending == 2 else 'false' }}">Needs blood</a>
+    <a href="{{ url_for('dashboard.home', q=q or None, pending=3) }}" aria-current="{{ 'true' if pending == 3 else 'false' }}">Needs methylation</a>
+  </nav>
+  <a class="btn push-right" href="{{ url_for('patients.register') }}">Register a patient</a>
+</div>
+
+{% if rows %}
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Patient</th><th>Age, sex</th>
+    {% for s in stages %}<th class="c">{{ s.short }}</th>{% endfor %}<th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td><a href="{{ url_for('patients.detail', pid=r.patient.patient_id) }}">{{ r.patient.full_name }}</a><span class="pid">{{ r.patient.patient_id }}</span></td>
+      <td>{{ r.patient.age }}, {{ r.patient.sex }}</td>
+      {% for c in r.cells %}
+        <td class="c">
+          {% if c.status == 'completed' %}<a href="{{ url_for('assess.result', aid=c.id) }}" title="Score {{ '%.2f'|format(c.score) }}">{{ slide('completed', c.band) }}<span class="visually-hidden">{{ c.short }} done, score {{ '%.2f'|format(c.score) }}</span></a>
+          {% elif c.status == 'pending' %}<a href="{{ url_for('assess.stage_form', pid=r.patient.patient_id, n=c.n) }}" title="Start {{ c.short }}">{{ slide('pending') }}<span class="visually-hidden">{{ c.short }} not done yet. Start it.</span></a>
+          {% else %}{{ slide('unavailable') }}<span class="visually-hidden">{{ c.short }} has no model</span>{% endif %}
+        </td>
+      {% endfor %}
+      <td><a href="{{ url_for('patients.detail', pid=r.patient.patient_id) }}">Open</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{{ legend() }}
+{% else %}
+<div class="empty">
+  {% if q or pending %}No patient matches that search. Clear the search or filter to see everyone.
+  {% else %}Register the first patient to start a worklist.{% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,464 @@
+{
+  "stage": "stage3",
+  "title": "DNA-methylation assessment",
+  "model_family": "logreg",
+  "best_params": {
+    "clf__C": 0.03,
+    "sel__k": 18
+  },
+  "n_features": 18,
+  "features": [
+    {
+      "name": "Age",
+      "corr_with_label": 0.287,
+      "train_median": 73.5,
+      "train_min": 60.0,
+      "train_max": 92.0,
+      "train_q05": 63.45,
+      "train_q95": 85.0,
+      "forced_covariate": true,
+      "label": "Age",
+      "unit": "years",
+      "kind": "number",
+      "step": 1,
+      "group": "Patient"
+    },
+    {
+      "name": "Sex",
+      "corr_with_label": 0.069,
+      "train_median": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_q05": 0.0,
+      "train_q95": 1.0,
+      "forced_covariate": true,
+      "label": "Sex",
+      "kind": "select",
+      "group": "Patient",
+      "options": [
+        [
+          0,
+          "Male"
+        ],
+        [
+          1,
+          "Female"
+        ]
+      ]
+    },
+    {
+      "name": "cg00358093",
+      "corr_with_label": 0.274,
+      "train_median": 2.5192,
+      "train_min": 0.6624,
+      "train_max": 0.928,
+      "train_q05": 0.7645,
+      "train_q95": 0.9118,
+      "forced_covariate": false,
+      "label": "cg00358093",
+      "full_name": "CpG probe cg00358093",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg01611968",
+      "corr_with_label": 0.267,
+      "train_median": 0.9181,
+      "train_min": 0.3634,
+      "train_max": 0.8333,
+      "train_q05": 0.4856,
+      "train_q95": 0.7952,
+      "forced_covariate": false,
+      "label": "cg01611968",
+      "full_name": "CpG probe cg01611968",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg04669908",
+      "corr_with_label": 0.314,
+      "train_median": -0.4064,
+      "train_min": 0.2775,
+      "train_max": 0.6236,
+      "train_q05": 0.3247,
+      "train_q95": 0.5548,
+      "forced_covariate": false,
+      "label": "cg04669908",
+      "full_name": "CpG probe cg04669908",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg05425645",
+      "corr_with_label": 0.305,
+      "train_median": -2.7495,
+      "train_min": 0.0307,
+      "train_max": 0.3783,
+      "train_q05": 0.0693,
+      "train_q95": 0.2509,
+      "forced_covariate": false,
+      "label": "cg05425645",
+      "full_name": "CpG probe cg05425645",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg05973786",
+      "corr_with_label": -0.295,
+      "train_median": 2.6143,
+      "train_min": 0.7231,
+      "train_max": 0.9148,
+      "train_q05": 0.8037,
+      "train_q95": 0.9027,
+      "forced_covariate": false,
+      "label": "cg05973786",
+      "full_name": "CpG probe cg05973786",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg06715212",
+      "corr_with_label": -0.363,
+      "train_median": 0.4224,
+      "train_min": 0.2639,
+      "train_max": 0.8067,
+      "train_q05": 0.3744,
+      "train_q95": 0.6919,
+      "forced_covariate": false,
+      "label": "cg06715212",
+      "full_name": "CpG probe cg06715212",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg07004893",
+      "corr_with_label": 0.323,
+      "train_median": 3.4802,
+      "train_min": 0.8491,
+      "train_max": 0.9555,
+      "train_q05": 0.8719,
+      "train_q95": 0.9511,
+      "forced_covariate": false,
+      "label": "cg07004893",
+      "full_name": "CpG probe cg07004893",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg07322071",
+      "corr_with_label": 0.322,
+      "train_median": -2.7697,
+      "train_min": 0.0774,
+      "train_max": 0.2529,
+      "train_q05": 0.0862,
+      "train_q95": 0.1822,
+      "forced_covariate": false,
+      "label": "cg07322071",
+      "full_name": "CpG probe cg07322071",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg11690170",
+      "corr_with_label": 0.415,
+      "train_median": 2.9967,
+      "train_min": 0.7339,
+      "train_max": 0.9588,
+      "train_q05": 0.8051,
+      "train_q95": 0.9466,
+      "forced_covariate": false,
+      "label": "cg11690170",
+      "full_name": "CpG probe cg11690170",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg12102115",
+      "corr_with_label": 0.289,
+      "train_median": 2.8905,
+      "train_min": 0.7736,
+      "train_max": 0.9295,
+      "train_q05": 0.822,
+      "train_q95": 0.909,
+      "forced_covariate": false,
+      "label": "cg12102115",
+      "full_name": "CpG probe cg12102115",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg18177136",
+      "corr_with_label": 0.325,
+      "train_median": 3.5645,
+      "train_min": 0.7447,
+      "train_max": 0.9787,
+      "train_q05": 0.8287,
+      "train_q95": 0.9703,
+      "forced_covariate": false,
+      "label": "cg18177136",
+      "full_name": "CpG probe cg18177136",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg18667178",
+      "corr_with_label": 0.283,
+      "train_median": 3.3386,
+      "train_min": 0.7727,
+      "train_max": 0.963,
+      "train_q05": 0.8416,
+      "train_q95": 0.9487,
+      "forced_covariate": false,
+      "label": "cg18667178",
+      "full_name": "CpG probe cg18667178",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg18704536",
+      "corr_with_label": -0.255,
+      "train_median": -2.5726,
+      "train_min": 0.0575,
+      "train_max": 0.4184,
+      "train_q05": 0.0728,
+      "train_q95": 0.2525,
+      "forced_covariate": false,
+      "label": "cg18704536",
+      "full_name": "CpG probe cg18704536",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg23899968",
+      "corr_with_label": -0.39,
+      "train_median": -0.3388,
+      "train_min": 0.187,
+      "train_max": 0.7596,
+      "train_q05": 0.2368,
+      "train_q95": 0.6154,
+      "forced_covariate": false,
+      "label": "cg23899968",
+      "full_name": "CpG probe cg23899968",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg25357606",
+      "corr_with_label": 0.43,
+      "train_median": 3.4636,
+      "train_min": 0.7424,
+      "train_max": 0.9731,
+      "train_q05": 0.8366,
+      "train_q95": 0.9607,
+      "forced_covariate": false,
+      "label": "cg25357606",
+      "full_name": "CpG probe cg25357606",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    },
+    {
+      "name": "cg25378303",
+      "corr_with_label": 0.385,
+      "train_median": -2.5432,
+      "train_min": 0.0616,
+      "train_max": 0.2639,
+      "train_q05": 0.0741,
+      "train_q95": 0.2102,
+      "forced_covariate": false,
+      "label": "cg25378303",
+      "full_name": "CpG probe cg25378303",
+      "hint": "Methylation beta value: 0 is unmethylated, 1 is fully methylated.",
+      "unit": "beta 0 to 1",
+      "kind": "number",
+      "step": 0.001,
+      "group": "DNA methylation"
+    }
+  ],
+  "min_completeness": 0.7,
+  "threshold": 0.466,
+  "borderline_halfwidth": 0.08,
+  "label_meaning": {
+    "0": "control",
+    "1": "Alzheimer's disease label in the source data"
+  },
+  "data_note": "Simulated data supplied for this project: 1,000 CpG sites plus age and sex, but only 110 samples in cohort A and 90 in cohort B (many more features than samples). CpG IDs are generated placeholders, not real genomic positions.",
+  "split_note": "Train on cohort A only. With 1,000 features and 110 samples, feature selection is done inside every chip-grouped cross-validation fold, beta values are converted to M-values, and selection is capped at 18 features. Cohort B is an external test set scored once.",
+  "candidates_considered": 1002,
+  "model_comparison": {
+    "logreg": {
+      "cv_auc": 0.899,
+      "best_params": {
+        "clf__C": 0.03,
+        "sel__k": 18
+      }
+    },
+    "random_forest": {
+      "cv_auc": 0.898,
+      "best_params": {
+        "clf__max_depth": 6,
+        "clf__min_samples_leaf": 8,
+        "sel__k": 14
+      }
+    },
+    "hist_gradient_boosting": {
+      "cv_auc": 0.833,
+      "best_params": {
+        "clf__min_samples_leaf": 25,
+        "sel__k": 18
+      }
+    }
+  },
+  "cv_metrics": {
+    "n": 110,
+    "prevalence": 0.545,
+    "auc": 0.906,
+    "auc_ci95": [
+      0.842,
+      0.957
+    ],
+    "pr_auc": 0.921,
+    "accuracy": 0.855,
+    "balanced_accuracy": 0.85,
+    "sensitivity": 0.9,
+    "specificity": 0.8,
+    "precision": 0.844,
+    "f1": 0.871,
+    "brier": 0.144,
+    "threshold": 0.466,
+    "confusion": {
+      "tn": 40,
+      "fp": 10,
+      "fn": 6,
+      "tp": 54
+    }
+  },
+  "test_metrics": {
+    "n": 90,
+    "prevalence": 0.5,
+    "auc": 0.88,
+    "auc_ci95": [
+      0.798,
+      0.951
+    ],
+    "pr_auc": 0.82,
+    "accuracy": 0.733,
+    "balanced_accuracy": 0.733,
+    "sensitivity": 0.6,
+    "specificity": 0.867,
+    "precision": 0.818,
+    "f1": 0.692,
+    "brier": 0.17,
+    "threshold": 0.466,
+    "confusion": {
+      "tn": 39,
+      "fp": 6,
+      "fn": 18,
+      "tp": 27
+    }
+  },
+  "redundancy_check": {
+    "max_abs_pairwise_r": 0.589,
+    "pairs_above_0.85": 0,
+    "pairs_above_0.60": 0,
+    "pairs_total": 501501
+  },
+  "baseline": {
+    "features": [
+      "Age",
+      "Sex"
+    ],
+    "test_auc": 0.651
+  },
+  "label_shuffle_check": {
+    "mean_auc": 0.501,
+    "max_auc": 0.647,
+    "n_shuffles": 15
+  },
+  "missing_fields_curve": [
+    {
+      "blank_fraction": 0,
+      "auc": 0.88,
+      "auc_sd": 0.0
+    },
+    {
+      "blank_fraction": 0.1,
+      "auc": 0.868,
+      "auc_sd": 0.012
+    },
+    {
+      "blank_fraction": 0.2,
+      "auc": 0.856,
+      "auc_sd": 0.021
+    },
+    {
+      "blank_fraction": 0.3,
+      "auc": 0.831,
+      "auc_sd": 0.017
+    },
+    {
+      "blank_fraction": 0.4,
+      "auc": 0.82,
+      "auc_sd": 0.023
+    },
+    {
+      "blank_fraction": 0.5,
+      "auc": 0.79,
+      "auc_sd": 0.034
+    }
+  ],
+  "reverse_cohort_check": {
+    "description": "Pipeline re-fitted on the second cohort and tested on the first",
+    "auc": 0.872
+  },
+  "sklearn_version": "1.9.1",
+  "trained_at": "2026-11-22 04:57:25",
+  "train_seconds": 41.7,
+  "extra": {
+    "synthetic": true
+  }
+}

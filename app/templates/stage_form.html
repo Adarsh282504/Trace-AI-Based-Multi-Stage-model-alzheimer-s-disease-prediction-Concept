@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}{{ stage.name }}{% endblock %}
+{% block content %}
+<div class="crumb"><a href="{{ url_for('patients.detail', pid=p.patient_id) }}">{{ p.full_name }}</a> ({{ p.patient_id }})</div>
+<div class="page-head"><h1>{{ stage.name }}</h1>
+  <p>Fill what you have. Blank fields are normal: the model fills a gap with the typical value from its training data, and says so on the result.</p></div>
+{% if model.meta.extra.get('synthetic') %}<div class="note"><strong>Simulated training data.</strong> {{ model.meta.data_note }}</div>{% endif %}
+{% if errors._form %}<div class="flash error" role="alert">{{ errors._form }}</div>{% endif %}
+<form method="post" class="sheet" data-total="{{ model.n_total }}" data-min="{{ model.min_filled }}" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="fillbar">
+    <div class="segs" aria-hidden="true">{% for i in range(model.n_total) %}<span class="seg{{ ' need' if i < model.min_filled }}"></span>{% endfor %}</div>
+    <div class="count" role="status" aria-live="polite"><b data-filled>0</b> of {{ model.n_total }} filled. <span data-need>{{ model.min_filled }} needed for a score.</span></div>
+    <button class="btn" type="submit" data-submit disabled>Get score</button>
+  </div>
+  {% for group, feats in model.grouped_features() %}
+  <section class="group"><h2>{{ group }}</h2>
+    {% for f in feats %}{{ field(f, raw, errors) }}{% endfor %}
+  </section>
+  {% endfor %}
+  <div class="sheet-foot"><button class="btn" type="submit" data-submit disabled>Get score</button>
+    <a href="{{ url_for('patients.detail', pid=p.patient_id) }}">Cancel</a></div>
+</form>
+{% endblock %}

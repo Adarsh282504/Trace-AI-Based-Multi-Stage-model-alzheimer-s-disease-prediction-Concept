@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import slide, band_text, legend %}
+{% block title %}{{ p.full_name }}{% endblock %}
+{% block content %}
+<div class="crumb"><a href="{{ url_for('dashboard.home') }}">Worklist</a></div>
+<div class="page-head"><h1>{{ p.full_name }}</h1></div>
+<div class="dossier">
+  <div>
+    <div class="tray">
+      {% for t in tray %}
+      <div class="slot">
+        <div>{{ slide(t.status, t.latest.band if t.latest else None, True) }}</div>
+        <div>
+          <h3>{{ t.name }}</h3>
+          {% if t.status == 'completed' %}<p>{{ band_text(t.latest.band) }}, score {{ '%.2f'|format(t.latest.score) }}. {{ t.latest.n_filled }} of {{ t.latest.n_total }} fields filled, {{ t.latest.created_at|when }}.{% if t.runs > 1 %} Run {{ t.runs }} times.{% endif %}</p>
+          {% elif t.status == 'pending' %}<p>{{ t.blurb }} Not done yet.</p>
+          {% else %}<p>{{ t.reason }}</p>{% endif %}
+        </div>
+        <div class="act">
+          {% if t.status == 'completed' %}<a class="btn ghost small" href="{{ url_for('assess.result', aid=t.latest.id) }}">View result</a>
+            <a class="btn ghost small" href="{{ url_for('assess.stage_form', pid=p.patient_id, n=t.n) }}">Run again</a>
+          {% elif t.status == 'pending' %}<a class="btn small" href="{{ url_for('assess.stage_form', pid=p.patient_id, n=t.n) }}">Start</a>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {{ legend() }}
+    <p class="small muted mt-m">Stage results sit side by side on purpose. They are not merged into one risk number because no validated way of combining them exists.</p>
+
+    {% if history %}
+    <h2 class="h-history">History</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>When</th><th>Stage</th><th>Score</th><th>Reading</th><th>Fields</th><th></th></tr></thead>
+      <tbody>{% for h in history %}
+        <tr><td>{{ h.created_at|when }}</td><td>{{ tray[h.stage - 1].short }}</td><td>{{ '%.2f'|format(h.score) }}</td>
+            <td>{{ band_text(h.band) }}</td><td>{{ h.n_filled }} of {{ h.n_total }}</td>
+            <td><a href="{{ url_for('assess.result', aid=h.id) }}">Open</a></td></tr>{% endfor %}
+      </tbody></table></div>
+    {% endif %}
+  </div>
+  <aside class="idcard">
+    <dl>
+      <dt>Patient ID</dt><dd class="big">{{ p.patient_id }}</dd>
+      <dt>Age and sex</dt><dd>{{ p.age }}, {{ p.sex }}</dd>
+      <dt>Registered</dt><dd>{{ p.created_at|when }} by {{ p.created_by }}</dd>
+      <dt>Consent recorded</dt><dd>{{ p.consent_at|when }}</dd>
+    </dl>
+  </aside>
+</div>
+{% endblock %}

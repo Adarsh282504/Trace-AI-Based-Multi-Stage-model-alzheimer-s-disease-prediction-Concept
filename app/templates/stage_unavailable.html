@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ stage.name }}{% endblock %}
+{% block content %}
+<div class="crumb"><a href="{{ url_for('patients.detail', pid=p.patient_id) }}">{{ p.full_name }}</a></div>
+<div class="page-head"><h1>{{ stage.name }}</h1></div>
+<div class="note warn"><strong>No model for this stage.</strong> {{ why }}</div>
+<a class="btn ghost" href="{{ url_for('patients.detail', pid=p.patient_id) }}">Back to the record</a>
+{% endblock %}

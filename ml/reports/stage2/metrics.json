@@ -1,0 +1,464 @@
+{
+  "stage": "stage2",
+  "title": "Blood gene-expression assessment",
+  "model_family": "logreg",
+  "best_params": {
+    "clf__C": 0.03,
+    "sel__k": 18
+  },
+  "n_features": 18,
+  "features": [
+    {
+      "name": "Age",
+      "corr_with_label": 0.238,
+      "train_median": 75.0,
+      "train_min": 56.0,
+      "train_max": 88.0,
+      "train_q05": 65.0,
+      "train_q95": 86.0,
+      "forced_covariate": true,
+      "label": "Age",
+      "unit": "years",
+      "kind": "number",
+      "step": 1,
+      "group": "Patient"
+    },
+    {
+      "name": "Sex",
+      "corr_with_label": 0.146,
+      "train_median": 1.0,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_q05": 0.0,
+      "train_q95": 1.0,
+      "forced_covariate": true,
+      "label": "Sex",
+      "kind": "select",
+      "group": "Patient",
+      "options": [
+        [
+          0,
+          "Male"
+        ],
+        [
+          1,
+          "Female"
+        ]
+      ]
+    },
+    {
+      "name": "CCL5",
+      "corr_with_label": 0.115,
+      "train_median": 9.086,
+      "train_min": 7.9107,
+      "train_max": 11.361,
+      "train_q05": 8.2142,
+      "train_q95": 10.0667,
+      "forced_covariate": false,
+      "label": "CCL5",
+      "full_name": "C-C motif chemokine ligand 5",
+      "hint": "Chemokine that recruits T cells and other white blood cells",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "CD4",
+      "corr_with_label": 0.148,
+      "train_median": 7.5468,
+      "train_min": 6.1924,
+      "train_max": 8.7854,
+      "train_q05": 6.8008,
+      "train_q95": 8.193,
+      "forced_covariate": false,
+      "label": "CD4",
+      "full_name": "CD4 molecule",
+      "hint": "Co-receptor on helper T cells",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "NFKB1",
+      "corr_with_label": -0.115,
+      "train_median": 6.0325,
+      "train_min": 4.2821,
+      "train_max": 7.2511,
+      "train_q05": 5.0898,
+      "train_q95": 6.9759,
+      "forced_covariate": false,
+      "label": "NFKB1",
+      "full_name": "Nuclear factor kappa B subunit 1",
+      "hint": "Inflammation-related transcription factor subunit",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "BCL2",
+      "corr_with_label": 0.229,
+      "train_median": 9.5868,
+      "train_min": 8.0333,
+      "train_max": 11.2712,
+      "train_q05": 8.6211,
+      "train_q95": 10.4918,
+      "forced_covariate": false,
+      "label": "BCL2",
+      "full_name": "BCL2 apoptosis regulator",
+      "hint": "Blocks programmed cell death",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "MAPK14",
+      "corr_with_label": 0.17,
+      "train_median": 7.3232,
+      "train_min": 5.76,
+      "train_max": 9.2401,
+      "train_q05": 6.2389,
+      "train_q95": 8.5713,
+      "forced_covariate": false,
+      "label": "MAPK14",
+      "full_name": "Mitogen-activated protein kinase 14 (p38 alpha)",
+      "hint": "Stress and inflammation signalling kinase",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "SOD2",
+      "corr_with_label": -0.122,
+      "train_median": 8.8312,
+      "train_min": 7.3837,
+      "train_max": 10.6145,
+      "train_q05": 7.8652,
+      "train_q95": 9.7963,
+      "forced_covariate": false,
+      "label": "SOD2",
+      "full_name": "Superoxide dismutase 2 (mitochondrial)",
+      "hint": "Antioxidant enzyme (mitochondria)",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "PPARG",
+      "corr_with_label": 0.111,
+      "train_median": 9.2434,
+      "train_min": 7.5512,
+      "train_max": 11.0032,
+      "train_q05": 8.3112,
+      "train_q95": 10.3227,
+      "forced_covariate": false,
+      "label": "PPARG",
+      "full_name": "Peroxisome proliferator activated receptor gamma",
+      "hint": "Regulates fat and glucose metabolism",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "PPARA",
+      "corr_with_label": 0.157,
+      "train_median": 9.1917,
+      "train_min": 7.5599,
+      "train_max": 10.3136,
+      "train_q05": 8.3506,
+      "train_q95": 9.8395,
+      "forced_covariate": false,
+      "label": "PPARA",
+      "full_name": "Peroxisome proliferator activated receptor alpha",
+      "hint": "Regulates fatty-acid metabolism",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "TERT",
+      "corr_with_label": 0.267,
+      "train_median": 7.1236,
+      "train_min": 5.5658,
+      "train_max": 8.7157,
+      "train_q05": 6.202,
+      "train_q95": 8.1511,
+      "forced_covariate": false,
+      "label": "TERT",
+      "full_name": "Telomerase reverse transcriptase",
+      "hint": "Maintains chromosome ends (telomeres)",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "LEPR",
+      "corr_with_label": 0.15,
+      "train_median": 7.641,
+      "train_min": 5.7824,
+      "train_max": 9.1899,
+      "train_q05": 6.7402,
+      "train_q95": 8.5449,
+      "forced_covariate": false,
+      "label": "LEPR",
+      "full_name": "Leptin receptor",
+      "hint": "Receptor for leptin, an appetite / energy hormone",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "LPL",
+      "corr_with_label": 0.129,
+      "train_median": 8.637,
+      "train_min": 7.1533,
+      "train_max": 9.9221,
+      "train_q05": 7.6633,
+      "train_q95": 9.4656,
+      "forced_covariate": false,
+      "label": "LPL",
+      "full_name": "Lipoprotein lipase",
+      "hint": "Breaks down fats in blood lipoproteins",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "PCSK9",
+      "corr_with_label": 0.165,
+      "train_median": 7.773,
+      "train_min": 6.3163,
+      "train_max": 9.3777,
+      "train_q05": 6.8382,
+      "train_q95": 8.5637,
+      "forced_covariate": false,
+      "label": "PCSK9",
+      "full_name": "Proprotein convertase subtilisin/kexin type 9",
+      "hint": "Regulates LDL receptor levels",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "FGA",
+      "corr_with_label": -0.175,
+      "train_median": 7.3175,
+      "train_min": 6.3007,
+      "train_max": 8.1818,
+      "train_q05": 6.5483,
+      "train_q95": 7.9769,
+      "forced_covariate": false,
+      "label": "FGA",
+      "full_name": "Fibrinogen alpha chain",
+      "hint": "Blood-clotting protein",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "HBB",
+      "corr_with_label": 0.128,
+      "train_median": 7.082,
+      "train_min": 5.3938,
+      "train_max": 8.7498,
+      "train_q05": 6.0691,
+      "train_q95": 8.2012,
+      "forced_covariate": false,
+      "label": "HBB",
+      "full_name": "Hemoglobin subunit beta",
+      "hint": "Oxygen-carrying protein",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "GYPA",
+      "corr_with_label": -0.202,
+      "train_median": 8.3321,
+      "train_min": 7.14,
+      "train_max": 9.5938,
+      "train_q05": 7.6361,
+      "train_q95": 8.9455,
+      "forced_covariate": false,
+      "label": "GYPA",
+      "full_name": "Glycophorin A",
+      "hint": "Red-blood-cell surface protein",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    },
+    {
+      "name": "RPL13A",
+      "corr_with_label": -0.111,
+      "train_median": 7.2203,
+      "train_min": 5.6942,
+      "train_max": 8.7222,
+      "train_q05": 6.2656,
+      "train_q95": 8.1258,
+      "forced_covariate": false,
+      "label": "RPL13A",
+      "full_name": "Ribosomal protein L13a",
+      "hint": "Ribosome component (housekeeping gene)",
+      "unit": "log2 expression",
+      "kind": "number",
+      "step": 0.01,
+      "group": "Blood gene expression"
+    }
+  ],
+  "min_completeness": 0.7,
+  "threshold": 0.446,
+  "borderline_halfwidth": 0.08,
+  "label_meaning": {
+    "0": "control",
+    "1": "Alzheimer's disease label in the source data"
+  },
+  "data_note": "Simulated data supplied for this project: 100 genes plus age and sex. Cohort A has 247 samples (29 chips), cohort B has 268 samples (34 other chips). The dataset glossary states the values are simulated and are not real biology.",
+  "split_note": "Train on cohort A only, with chip-grouped 5-fold cross-validation so samples from the same chip never sit in both a training and a validation fold. Cohort B is an external test set that is scored once, after the model and threshold are fixed.",
+  "candidates_considered": 102,
+  "model_comparison": {
+    "logreg": {
+      "cv_auc": 0.72,
+      "best_params": {
+        "clf__C": 0.03,
+        "sel__k": 18
+      }
+    },
+    "random_forest": {
+      "cv_auc": 0.718,
+      "best_params": {
+        "clf__max_depth": 6,
+        "clf__min_samples_leaf": 3,
+        "sel__k": 14
+      }
+    },
+    "hist_gradient_boosting": {
+      "cv_auc": 0.687,
+      "best_params": {
+        "clf__min_samples_leaf": 25,
+        "sel__k": 14
+      }
+    }
+  },
+  "cv_metrics": {
+    "n": 247,
+    "prevalence": 0.579,
+    "auc": 0.722,
+    "auc_ci95": [
+      0.664,
+      0.787
+    ],
+    "pr_auc": 0.758,
+    "accuracy": 0.7,
+    "balanced_accuracy": 0.68,
+    "sensitivity": 0.811,
+    "specificity": 0.548,
+    "precision": 0.712,
+    "f1": 0.758,
+    "brier": 0.212,
+    "threshold": 0.446,
+    "confusion": {
+      "tn": 57,
+      "fp": 47,
+      "fn": 27,
+      "tp": 116
+    }
+  },
+  "test_metrics": {
+    "n": 268,
+    "prevalence": 0.511,
+    "auc": 0.768,
+    "auc_ci95": [
+      0.71,
+      0.823
+    ],
+    "pr_auc": 0.743,
+    "accuracy": 0.69,
+    "balanced_accuracy": 0.686,
+    "sensitivity": 0.891,
+    "specificity": 0.481,
+    "precision": 0.642,
+    "f1": 0.746,
+    "brier": 0.201,
+    "threshold": 0.446,
+    "confusion": {
+      "tn": 63,
+      "fp": 68,
+      "fn": 15,
+      "tp": 122
+    }
+  },
+  "redundancy_check": {
+    "max_abs_pairwise_r": 0.44,
+    "pairs_above_0.85": 0,
+    "pairs_above_0.60": 0,
+    "pairs_total": 5151
+  },
+  "baseline": {
+    "features": [
+      "Age",
+      "Sex"
+    ],
+    "test_auc": 0.622
+  },
+  "label_shuffle_check": {
+    "mean_auc": 0.504,
+    "max_auc": 0.588,
+    "n_shuffles": 15
+  },
+  "missing_fields_curve": [
+    {
+      "blank_fraction": 0,
+      "auc": 0.768,
+      "auc_sd": 0.0
+    },
+    {
+      "blank_fraction": 0.1,
+      "auc": 0.755,
+      "auc_sd": 0.013
+    },
+    {
+      "blank_fraction": 0.2,
+      "auc": 0.741,
+      "auc_sd": 0.014
+    },
+    {
+      "blank_fraction": 0.3,
+      "auc": 0.721,
+      "auc_sd": 0.018
+    },
+    {
+      "blank_fraction": 0.4,
+      "auc": 0.709,
+      "auc_sd": 0.024
+    },
+    {
+      "blank_fraction": 0.5,
+      "auc": 0.686,
+      "auc_sd": 0.027
+    }
+  ],
+  "reverse_cohort_check": {
+    "description": "Pipeline re-fitted on the second cohort and tested on the first",
+    "auc": 0.745
+  },
+  "sklearn_version": "1.9.1",
+  "trained_at": "2026-11-22 04:56:44",
+  "train_seconds": 40.3,
+  "extra": {
+    "synthetic": true
+  }
+}

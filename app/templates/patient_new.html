@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Register a patient{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Register a patient</h1>
+  <p>This creates the patient ID that ties every stage together. Keep identifying details to what you need.</p></div>
+<form method="post" class="sheet narrow" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="group">
+    <div class="frow {{ 'has-error' if errors.full_name }}"><div><label for="full_name">Name or initials</label><span class="hint">Shown on the worklist. Initials are fine.</span></div>
+      <div class="ctl"><input type="text" id="full_name" name="full_name" value="{{ form.get('full_name', '') }}" maxlength="80" required>
+      {% if errors.full_name %}<div class="err">{{ errors.full_name }}</div>{% endif %}</div></div>
+    <div class="frow {{ 'has-error' if errors.age }}"><div><label for="age">Age</label><span class="hint">In years. Used by the blood and methylation models.</span></div>
+      <div class="ctl"><input type="number" id="age" name="age" min="18" max="120" value="{{ form.get('age', '') }}" required>
+      {% if errors.age %}<div class="err">{{ errors.age }}</div>{% endif %}</div></div>
+    <div class="frow {{ 'has-error' if errors.sex }}"><div><label for="sex">Sex</label></div>
+      <div class="ctl"><select id="sex" name="sex" required>
+        <option value="">Choose</option>
+        {% for v, t in [('female','Female'),('male','Male'),('undisclosed','Prefer not to say')] %}<option value="{{ v }}" {{ 'selected' if form.get('sex') == v }}>{{ t }}</option>{% endfor %}
+      </select>{% if errors.sex %}<div class="err">{{ errors.sex }}</div>{% endif %}</div></div>
+  </div>
+  <div class="group">
+    <h2>Consent</h2>
+    <p class="small mt-s">{{ consent_text }}</p>
+    <p><label class="consent-label">
+      <input type="checkbox" name="consent" value="1" class="consent-box" {{ 'checked' if form.get('consent') }}> Consent has been given as described above.</label></p>
+    {% if errors.consent %}<div class="err">{{ errors.consent }}</div>{% endif %}
+  </div>
+  <div class="sheet-foot"><button class="btn" type="submit">Register and open record</button><a href="{{ url_for('dashboard.home') }}">Cancel</a></div>
+</form>
+{% endblock %}

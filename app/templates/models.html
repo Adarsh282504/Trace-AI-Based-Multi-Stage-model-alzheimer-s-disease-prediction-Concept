@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}How the models were built{% endblock %}
+{% block content %}
+<div class="page-head"><h1>How the models were built</h1>
+  <p>Each stage has its own model, trained only on its own data. This page shows what went in, which correlations were checked, and how well each model did on data it never saw.</p></div>
+<div class="note warn"><strong>All training data is simulated.</strong> The numbers below show the pipeline works. They say nothing about how it would behave on real patients.</div>
+
+{% for s in items %}
+<section class="stage-sec" id="{{ s.short|lower }}">
+  <h2>{{ s.name }}</h2>
+  {% if not s.ok %}
+    <p>{{ s.why }}</p>
+  {% else %}
+    {% set m = s.meta %}
+    <p class="muted">{{ m.data_note }}</p>
+    <p class="muted">{{ m.split_note }}</p>
+    <dl class="kv">
+      <dt>Model type</dt><dd>{{ m.model_family|replace('_', ' ') }}</dd>
+      <dt>Inputs kept</dt><dd>{{ m.n_features }} of {{ m.candidates_considered }}</dd>
+      <dt>Cross-validation AUC</dt><dd>{{ m.cv_metrics.auc }}</dd>
+      <dt>Held-out AUC (95% interval)</dt><dd>{{ m.test_metrics.auc }} ({{ m.test_metrics.auc_ci95[0] }} to {{ m.test_metrics.auc_ci95[1] }})</dd>
+      <dt>Sensitivity / specificity</dt><dd>{{ m.test_metrics.sensitivity }} / {{ m.test_metrics.specificity }}</dd>
+      <dt>Screening line</dt><dd>{{ m.threshold }}</dd>
+      {% if m.baseline %}<dt>Age and sex alone (AUC)</dt><dd>{{ m.baseline.test_auc }}</dd>{% endif %}
+      <dt>Label-shuffle test (AUC)</dt><dd>{{ m.label_shuffle_check.mean_auc }}</dd>
+      <dt>Trained</dt><dd>{{ m.trained_at }}</dd>
+    </dl>
+    <h3>Correlation check</h3>
+    <p>{{ m.candidates_considered }} candidate inputs were compared. The strongest correlation between any two was {{ m.redundancy_check.max_abs_pairwise_r }}, and {{ m.redundancy_check['pairs_above_0.85'] }} of {{ m.redundancy_check.pairs_total }} pairs were above the 0.85 cut-off for near-duplicates. The model keeps the inputs most correlated with the outcome and skips any that duplicate one already kept. This runs inside every cross-validation fold, so the held-out data never influenced the choice.</p>
+    <p class="small">Kept inputs:</p>
+    <ul class="featlist">{% for f in m.features %}<li>{{ f.label }}{% if f.full_name and f.full_name != f.label %} ({{ f.full_name }}){% endif %}, r = {{ f.corr_with_label }}</li>{% endfor %}</ul>
+    <div class="figs">
+      <figure><img src="{{ url_for('dashboard.report_image', key=s.key, name='correlation_with_label') }}" alt="Bar chart of each candidate input's correlation with the diagnosis label" width="430"><figcaption>Which candidates track the outcome, and which were kept.</figcaption></figure>
+      <figure><img src="{{ url_for('dashboard.report_image', key=s.key, name='correlation_selected_features') }}" alt="Heatmap of correlations between the kept inputs" width="400"><figcaption>How the kept inputs relate to each other. Pale means independent.</figcaption></figure>
+      <figure><img src="{{ url_for('dashboard.report_image', key=s.key, name='roc') }}" alt="ROC curves" width="330"><figcaption>ROC curve on held-out data and in cross-validation.</figcaption></figure>
+      <figure><img src="{{ url_for('dashboard.report_image', key=s.key, name='missing_fields') }}" alt="AUC against share of blank fields" width="330"><figcaption>What happens to accuracy when fields are left blank.</figcaption></figure>
+    </div>
+    <details><summary>Models compared</summary>
+      <table><thead><tr><th>Model</th><th>Cross-validation AUC</th></tr></thead><tbody>
+      {% for k, v in m.model_comparison.items() %}<tr><td>{{ k|replace('_', ' ') }}{{ ' (chosen)' if k == m.model_family }}</td><td>{{ v.cv_auc }}</td></tr>{% endfor %}
+      </tbody></table></details>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

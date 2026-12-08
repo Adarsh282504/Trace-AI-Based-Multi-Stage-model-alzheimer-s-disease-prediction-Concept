@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import slide, band_text %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Admin</h1><p>Search patients, remove records on request, and export results.</p></div>
+<div class="toolbar">
+  <form method="get" role="search"><input type="text" name="q" value="{{ q }}" class="w-search" placeholder="Name or patient ID" aria-label="Search" maxlength="60"><button class="btn ghost" type="submit">Search</button></form>
+  <a class="btn ghost push-right" href="{{ url_for('admin.export') }}">Export results as CSV</a>
+</div>
+
+<h2 class="h-history">Patients</h2>
+{% if rows %}<div class="table-wrap"><table>
+  <thead><tr><th>Patient</th><th>Age, sex</th><th>Stages done</th><th>Registered by</th><th>Delete</th></tr></thead>
+  <tbody>{% for r in rows %}
+    <tr><td><a href="{{ url_for('patients.detail', pid=r.patient.patient_id) }}">{{ r.patient.full_name }}</a><span class="pid">{{ r.patient.patient_id }}</span></td>
+      <td>{{ r.patient.age }}, {{ r.patient.sex }}</td>
+      <td>{% for c in r.cells %}{{ slide(c.status, c.band) }} {% endfor %}</td>
+      <td>{{ r.patient.created_by }}</td>
+      <td><details><summary>Delete record</summary>
+        <form method="post" action="{{ url_for('admin.delete_patient', pid=r.patient.patient_id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label class="small" for="c-{{ r.patient.patient_id }}">Type {{ r.patient.patient_id }} to confirm. This also deletes every result.</label>
+          <input id="c-{{ r.patient.patient_id }}" type="text" name="confirm" autocomplete="off">
+          <button class="btn danger small" type="submit">Delete</button></form></details></td></tr>
+  {% endfor %}</tbody></table></div>{% else %}<div class="empty">No patients match.</div>{% endif %}
+
+<h2 class="h-history">Results</h2>
+{% if recent %}<div class="table-wrap"><table>
+  <thead><tr><th>When</th><th>Patient</th><th>Stage</th><th>Score</th><th>Reading</th><th>Fields</th><th></th></tr></thead>
+  <tbody>{% for a in recent %}
+    <tr><td>{{ a.created_at|when }}</td><td>{{ a.full_name }}<span class="pid">{{ a.patient_id }}</span></td><td>{{ a.stage }}</td>
+      <td>{{ '%.2f'|format(a.score) }}</td><td>{{ band_text(a.band) }}</td><td>{{ a.n_filled }} of {{ a.n_total }}</td>
+      <td><a href="{{ url_for('assess.result', aid=a.id) }}">Open</a>
+        <form method="post" action="{{ url_for('admin.delete_assessment', aid=a.id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost small" type="submit">Delete</button></form></td></tr>
+  {% endfor %}</tbody></table></div>{% else %}<div class="empty">No results saved yet.</div>{% endif %}
+
+<h2 class="h-history">Recent activity</h2>
+<div class="table-wrap"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Record</th></tr></thead>
+<tbody>{% for l in log %}<tr><td>{{ l.ts|when }}</td><td>{{ l.actor }}</td><td>{{ l.action }}</td><td>{{ l.target or '' }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

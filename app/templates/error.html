@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ title }}</h1><p>{{ text }}</p></div>
+<p><a class="btn ghost" href="{{ url_for('dashboard.home') }}">Back to the worklist</a></p>
+{% endblock %}
